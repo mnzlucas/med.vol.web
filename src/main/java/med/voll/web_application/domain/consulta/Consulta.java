@@ -17,7 +17,8 @@ public class Consulta {
     @ManyToOne(fetch = FetchType.LAZY)
     private Medico medico;
 
-    private LocalDateTime data;
+    @Column(name = "dataconsulta")
+    private LocalDateTime dataConsulta;
 
     @Deprecated
     public Consulta(){}
@@ -29,7 +30,7 @@ public class Consulta {
     public void modificarDados(Medico medico, DadosAgendamentoConsulta dados) {
         this.medico = medico;
         this.paciente = dados.paciente();
-        this.data = dados.data();
+        this.dataConsulta = dados.dataConsulta();
     }
 
     public Long getId() {
@@ -44,8 +45,8 @@ public class Consulta {
         return medico;
     }
 
-    public LocalDateTime getData() {
-        return data;
+    public LocalDateTime getDataConsulta() {
+        return dataConsulta;
     }
 
 }

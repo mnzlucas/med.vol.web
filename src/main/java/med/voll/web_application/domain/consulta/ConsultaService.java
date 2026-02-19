@@ -18,7 +18,7 @@ public class ConsultaService {
     }
 
     public Page<DadosListagemConsulta> listar(Pageable paginacao) {
-        return repository.findAllByOrderByData(paginacao).map(DadosListagemConsulta::new);
+        return repository.findAllByOrderByDataConsulta(paginacao).map(DadosListagemConsulta::new);
     }
 
     @Transactional
@@ -35,7 +35,7 @@ public class ConsultaService {
     public DadosAgendamentoConsulta carregarPorId(Long id) {
         var consulta = repository.findById(id).orElseThrow();
         var medicoConsulta = medicoRepository.getReferenceById(consulta.getMedico().getId());
-        return new DadosAgendamentoConsulta(consulta.getId(), consulta.getMedico().getId(), consulta.getPaciente(), consulta.getData(), medicoConsulta.getEspecialidade());
+        return new DadosAgendamentoConsulta(consulta.getId(), consulta.getMedico().getId(), consulta.getPaciente(), consulta.getDataConsulta(), medicoConsulta.getEspecialidade());
     }
 
     @Transactional

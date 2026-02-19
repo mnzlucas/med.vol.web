@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
 
-    Page<Consulta> findAllByOrderByData(Pageable paginacao);
+    Page<Consulta> findAllByOrderByDataConsulta(Pageable paginacao);
 
 }

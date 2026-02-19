@@ -1,11 +1,10 @@
 create table consultas(
 
-    id bigint not null auto_increment,
-    medico_id bigint not null,
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    medico_id BIGINT not null,
     paciente varchar(100) not null,
-    data datetime not null,
+    dataConsulta TIMESTAMP WITH TIME ZONE not null,
 
-    primary key(id),
     constraint fk_consultas_medico_id foreign key(medico_id) references medicos(id)
 
 );

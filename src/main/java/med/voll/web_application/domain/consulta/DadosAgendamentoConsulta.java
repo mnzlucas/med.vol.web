@@ -16,7 +16,7 @@ public record DadosAgendamentoConsulta(
 
         @NotNull
         @Future
-        LocalDateTime data,
+        LocalDateTime dataConsulta,
 
         Especialidade especialidade) {
 }

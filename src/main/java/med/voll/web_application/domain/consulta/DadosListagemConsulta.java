@@ -4,10 +4,10 @@ import med.voll.web_application.domain.medico.Especialidade;
 
 import java.time.LocalDateTime;
 
-public record DadosListagemConsulta(Long id, String medico, String paciente, LocalDateTime data, Especialidade especialidade) {
+public record DadosListagemConsulta(Long id, String medico, String paciente, LocalDateTime dataConsulta, Especialidade especialidade) {
 
     public DadosListagemConsulta(Consulta consulta) {
-        this(consulta.getId(), consulta.getMedico().getNome(), consulta.getPaciente(), consulta.getData(), consulta.getMedico().getEspecialidade());
+        this(consulta.getId(), consulta.getMedico().getNome(), consulta.getPaciente(), consulta.getDataConsulta(), consulta.getMedico().getEspecialidade());
     }
 
 }
